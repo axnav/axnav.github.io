@@ -1,0 +1,26 @@
+---
+---
+<div class="picture" data-demo="sync">
+  <noscript><div class="wrap"><p class="nojs">This demo needs JavaScript.</p></div></noscript>
+  <div class="demo-ui" hidden>
+    <div class="stage" data-role="stage"></div>
+    <div class="wrap picture-controls">
+      <label class="switch">
+        <input type="checkbox" role="switch" data-role="own" />
+        <span>Give the import its own connection</span>
+      </label>
+      <button type="button" class="btn btn-field" data-role="send">Send a chat message</button>
+      <button type="button" class="btn btn-ghost" data-role="pause">Pause</button>
+      <p class="results num">
+        <span>Shared: <strong data-role="result-shared">&ndash;</strong></span>
+        <span>Own connection: <strong data-role="result-own">&ndash;</strong></span>
+      </p>
+      <p class="picture-status" data-role="status" role="status" aria-live="polite"></p>
+      <p class="caption">A simplified simulation of a real fix on AgentIQ.</p>
+    </div>
+  </div>
+</div>
+<script>
+  import { initSync } from '../../scripts/simple/sync';
+  document.querySelectorAll<HTMLElement>('[data-demo="sync"]').forEach(initSync);
+</script>

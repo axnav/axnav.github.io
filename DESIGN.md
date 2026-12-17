@@ -9,3 +9,12 @@ A pixel-studio portfolio: flat framed panels at night, with a basketball-orange 
 - **Access:** everything in the studio and ArnavOS is also on the normal pages. Both work with keyboard, mouse and touch, respect reduced motion, and show a plain list of links without JavaScript.
 - **Layout:** logical CSS properties only, nothing scrolls sideways at 360px.
 - **Copy:** plain words in sentence case. All facts come from `src/data/resume.ts`. Never invent facts, numbers or testimonials. No phone number or client company names.
+
+## The simple page (`/simple/`)
+
+A separate look for people who want the short version. It shares the content in `src/data/resume.ts` and none of the pixel styling.
+
+- Tokens are at the top of `src/styles/simple.css`: colours with one job each, one typeface, fixed type and spacing sizes.
+- Orange is only for the opening band. Blue marks chat, links, focus and main buttons.
+- Every demo explains a real problem. Its rules live in plain files (`syncModel.ts`, `pipes.ts`, `filingRules.ts`, `game.ts`) and separate files draw it.
+- Demo data is made up, and the page says so.

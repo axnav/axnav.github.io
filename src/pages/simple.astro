@@ -1,0 +1,173 @@
+---
+import Simple from '../layouts/Simple.astro';
+import SyncDemo from '../components/simple/SyncDemo.astro';
+import FilingDemo from '../components/simple/FilingDemo.astro';
+import SeedDemo from '../components/simple/SeedDemo.astro';
+import Skills from '../components/simple/Skills.astro';
+import { person, intro, projects, experience, education } from '../data/resume';
+
+const mail = `mailto:${person.email}`;
+const find = (slug: string) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) throw new Error(`Missing project: ${slug}`);
+  return p;
+};
+const agentiq = find('agentiq');
+const taxspanner = find('taxspanner');
+const hoopsim = find('hoopsim');
+const work = [
+  {
+    project: agentiq,
+    problem: 'Chat froze while a data import was running, because both used one connection.',
+    result: agentiq.story?.result ?? agentiq.summary,
+    more: `Read the ${agentiq.name} case study`,
+  },
+  {
+    project: taxspanner,
+    problem: 'An error at the end of a long tax return could be in any section.',
+    result: taxspanner.story?.result ?? taxspanner.summary,
+    more: `Read the ${taxspanner.name} case study`,
+  },
+  {
+    project: hoopsim,
+    problem: 'A game simulator has to be random, yet repeatable, or you can never track down a bug.',
+    result: hoopsim.points[2] ?? hoopsim.summary,
+    more: `Read about ${hoopsim.name}`,
+  },
+];
+const other = projects.filter((p) => p.slug === 'zaggle-propel' || p.slug === 'fire-safety-research-society');
+
+// The two numbers behind the bar comparison, in seconds: the import and the longest chat call.
+const importSeconds = 148;
+const chatSeconds = 0.1;
+const chatShare = (chatSeconds / importSeconds) * 100;
+---
+<Simple
+  title="Arnav Kumar, full-stack software engineer (simple version)"
+  description="Arnav Kumar is a full-stack software engineer in Noida, India. A one-page portfolio with three small demos of problems he worked on."
+>
+  <header class="band-field topbar-band">
+    <div class="wrap topbar">
+      <span class="brand">{person.name}</span>
+      <nav aria-label="Page">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="/Arnav-Kumar-Resume.pdf">Resume (PDF)</a>
+        <a href={mail}>Email</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="band-field opening" aria-label="Introduction">
+      <div class="wrap hero">
+        <h1 class="display">{intro.en.name} builds web apps, mobile apps and the backends behind them.</h1>
+        <div class="grid hero-cols">
+          <p class="detail">{intro.en.detail}</p>
+        </div>
+      </div>
+      <SyncDemo />
+    </section>
+
+  <div id="work">
+    {work.map(({ project, problem, result, more }) => (
+      <section class="work" aria-labelledby={`h-${project.slug}`}>
+        <div class="wrap grid">
+          <div class="work-left">
+            <h2 id={`h-${project.slug}`}>{project.name}</h2>
+            <p class="problem">{problem}</p>
+            <p class="figure display num">{project.figure}</p>
+            <p class="figure-label">{project.figureLabel}</p>
+            <p class="result">{result}</p>
+            <p class="muted stack">{project.stack.join(', ')}</p>
+            <p><a class="more" href={`/projects/${project.slug}/`}>{more}</a></p>
+          </div>
+          <div class="work-right">
+            {project.slug === 'agentiq' && (
+              <>
+                <h3 class="right-title">What I changed</h3>
+                <ol class="steps">
+                  {(project.story?.steps ?? []).map((step) => <li>{step}</li>)}
+                </ol>
+                <figure class="bars">
+                  <div class="bar bar-long num"><span>{importSeconds} s import</span></div>
+                  <div class="bar-short">
+                    <div class="bar bar-sliver" style={`inline-size: max(2px, ${chatShare}%)`}></div>
+                    <p class="num">under {chatSeconds} s chat call</p>
+                  </div>
+                  <figcaption class="muted">Both bars use the same scale.</figcaption>
+                </figure>
+              </>
+            )}
+            {project.slug === 'taxspanner' && <FilingDemo />}
+            {project.slug === 'hoopsim' && <SeedDemo />}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="section" aria-labelledby="other">
+    <div class="wrap">
+      <h2 id="other" class="section-title">Other work</h2>
+      <div class="grid other-grid">
+        {other.map((p) => (
+          <article class="other">
+            <h3>{p.name}</h3>
+            <p class="muted">{p.kind}</p>
+            <p>{p.summary}</p>
+            <p class="muted">{p.role}</p>
+            <p class="muted">{p.stack.join(', ')}</p>
+            {p.link && <p><a class="more" href={p.link.url} rel="noopener">{p.link.label}</a></p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <h2 id="exp-title" class="section-title">Experience</h2>
+      {experience.map((job) => (
+        <div class="grid xp-row">
+          <p class="period num">{job.period}</p>
+          <div class="who">
+            <h3>{job.role}, {job.company}</h3>
+            <p class="muted">{job.place}</p>
+          </div>
+          <ul class="points">
+            {[...job.points, ...(job.morePoints ?? [])].map((pt) => <li>{pt}</li>)}
+          </ul>
+        </div>
+      ))}
+      <div class="grid xp-row">
+        <p class="period num">{education.period}</p>
+        <div class="who">
+          <h3>{education.school}</h3>
+          <p class="muted">{education.degree}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title" class="section-title">Skills, and where I used them</h2>
+      <Skills />
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="band-night">
+    <div class="wrap">
+      <h2 class="display">Let's talk.</h2>
+      <p class="big-link"><a href={mail}>{person.email}</a></p>
+      <p class="night-links">
+        <a href={person.linkedin}>LinkedIn</a>
+        <a href={person.github}>GitHub</a>
+        <a href="/Arnav-Kumar-Resume.pdf">Resume (PDF)</a>
+        <a href="/studio/">See the playful version: walk around my studio</a>
+      </p>
+    </div>
+  </footer>
+</Simple>

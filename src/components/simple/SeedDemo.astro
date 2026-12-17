@@ -1,0 +1,42 @@
+---
+import { HOME, AWAY } from '../../scripts/simple/game';
+---
+<div class="seed" data-demo="seed">
+  <noscript><p class="nojs">This demo needs JavaScript.</p></noscript>
+  <div class="demo-ui" hidden>
+    <div class="scoreboard">
+      <div class="team" data-role="team-home">
+        <p class="team-name">{HOME}</p>
+        <p class="score num" data-role="score-home">0</p>
+      </div>
+      <div class="team" data-role="team-away">
+        <p class="team-name">{AWAY}</p>
+        <p class="score num" data-role="score-away">0</p>
+      </div>
+    </div>
+    <div class="chart" data-role="chart"></div>
+    <form novalidate class="seed-form">
+      <div class="field">
+        <label for="seed-input">Seed</label>
+        <input id="seed-input" class="input num" type="text" inputmode="numeric" autocomplete="off" value="12" data-role="seed" aria-describedby="seed-error" />
+      </div>
+      <button type="submit" class="btn">Play game</button>
+      <button type="button" class="btn btn-quiet" data-role="new">New seed</button>
+      <button type="button" class="btn btn-quiet" data-role="replay">Replay seed 12</button>
+    </form>
+    <p class="msg msg-error" id="seed-error" data-role="error"></p>
+    <p class="demo-status" data-role="status" role="status" aria-live="polite"></p>
+    <details class="boxscore">
+      <summary>Box score</summary>
+      <div class="table-wrap">
+        <table class="box num"></table>
+      </div>
+    </details>
+    <div class="history" data-role="history"></div>
+    <p class="note">A small web version of the idea. The real engine is written in Go.</p>
+  </div>
+</div>
+<script>
+  import { initSeed } from '../../scripts/simple/seed';
+  document.querySelectorAll<HTMLElement>('[data-demo="seed"]').forEach(initSeed);
+</script>
