@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, skills, projects, experience, education } from '../data/resume';
+
+const onResume = projects.filter((p) => p.onResume);
+const other = projects.filter((p) => !p.onResume);
+---
+<Base title="Resume | Arnav Kumar" description={`Resume of ${person.name}, ${person.title.toLowerCase()}: skills, experience, education and projects.`}>
+  <article class="resume panel">
+    <div class="resume-top">
+      <div>
+        <h1 class="page-title">{person.name}</h1>
+        <p class="lead">{person.title}</p>
+        <p class="resume-contact">
+          {person.location} · <a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.linkedin}>{person.linkedin.replace('https://www.', '')}</a> · <a href={person.github}>{person.github.replace('https://', '')}</a>
+        </p>
+      </div>
+      <p class="actions no-print">
+        <a class="btn btn-solid" href="/Arnav-Kumar-Resume.pdf" download>Download PDF</a>
+        <button type="button" class="btn js-only" id="print-btn">Print</button>
+      </p>
+    </div>
+
+    <section aria-labelledby="summary-h">
+      <h2 id="summary-h">Summary</h2>
+      <p class="prose">{person.summary}</p>
+    </section>
+
+    <section aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <dl class="skills">
+        {skills.map((s) => (
+          <div><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      {experience.map((job) => (
+        <div class="job">
+          <div class="job-head">
+            <h3>{job.role}, {job.company}</h3>
+            <p class="job-meta">{job.place} · {job.period}</p>
+          </div>
+          <ul class="points">
+            {job.points.map((p) => <li>{p}</li>)}
+          </ul>
+          {job.includeProjects && (
+            <ul class="job-projects">
+              {onResume.map((p) => (
+                <li>
+                  <p class="jp-head">
+                    <strong>{p.name}</strong>: {p.kind}. {p.role}.
+                    <a class="no-print" href={`/projects/${p.slug}/`}>Details</a>
+                  </p>
+                  <ul class="points">
+                    {p.points.map((pt) => <li>{pt}</li>)}
+                  </ul>
+                  <p class="stack small">Stack: {p.stack.join(', ')}.{p.link && <> <a href={p.link.url}>{p.link.label}</a></>}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+          {job.morePoints && (
+            <ul class="points">
+              {job.morePoints.map((p) => <li>{p}</li>)}
+            </ul>
+          )}
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="edu-h">
+      <h2 id="edu-h">Education</h2>
+      <div class="job-head">
+        <h3>{education.school}</h3>
+        <p class="job-meta">{education.period}</p>
+      </div>
+      <p class="prose">{education.degree}</p>
+    </section>
+
+    <section aria-labelledby="other-h">
+      <h2 id="other-h">Personal and other projects</h2>
+      <ul class="job-projects">
+        {other.map((p) => (
+          <li>
+            <p class="jp-head">
+              <strong>{p.name}</strong>: {p.kind}{p.period && <>, {p.period}</>}. {p.role}.
+              {p.link && <a href={p.link.url}>{p.link.label}</a>}
+              <a class="no-print" href={`/projects/${p.slug}/`}>Details</a>
+            </p>
+            <ul class="points">
+              {p.points.map((pt) => <li>{pt}</li>)}
+            </ul>
+            <p class="stack small">Stack: {p.stack.join(', ')}.</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+  <script>
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  </script>
+</Base>

@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import HeroArt from '../components/HeroArt.astro';
+import { person, about, education, experience, intro, metrics, projects } from '../data/resume';
+import { pickFeatured } from '../lib/featured';
+
+const featured = pickFeatured(projects);
+const langs = Object.entries(intro) as [keyof typeof intro, (typeof intro)[keyof typeof intro]][];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: person.title,
+  url: 'https://axnav.github.io/',
+  sameAs: [person.linkedin, person.github],
+};
+---
+<Base
+  title={`${person.name}, ${person.title.toLowerCase()}`}
+  description={`${intro.en.line} ${intro.en.detail}`}
+  jsonLd={jsonLd}
+>
+  <section class="panel hero" aria-labelledby="intro-name">
+    <div class="hero-grid" id="hero-grid">
+      <HeroArt />
+      <div>
+        <div class="intro-stack" id="intro-text">
+          {langs.map(([code, t], i) => (
+            <div
+              class={`intro-variant${i === 0 ? ' is-active' : ''}`}
+              lang={code}
+              dir={t.dir}
+              data-lang={code}
+              aria-hidden={i === 0 ? undefined : 'true'}
+            >
+              <h1 class="name" id={i === 0 ? 'intro-name' : undefined}>{t.name}</h1>
+              <p class="intro-line">{t.line}</p>
+              <p class="intro-detail">{t.detail}</p>
+            </div>
+          ))}
+        </div>
+        <p class="actions">
+          <a class="btn btn-solid" href="/Arnav-Kumar-Resume.pdf" download>Download resume (PDF)</a>
+          <a class="btn" href="/studio/">Walk around my studio</a>
+        </p>
+      </div>
+    </div>
+    <div class="lang-switch js-only">
+      <div role="group" aria-label="Language" class="lang-buttons">
+        {langs.map(([code, t], i) => (
+          <button type="button" lang={code} data-lang={code} aria-pressed={i === 0 ? 'true' : 'false'}>{t.label}</button>
+        ))}
+      </div>
+      <p class="small muted">I added Arabic and Hindi to AgentIQ, so this page can switch too.</p>
+    </div>
+    <dl class="metrics">
+      {metrics.map((m) => <div><dt class="mono">{m.label}</dt><dd>{m.value}</dd></div>)}
+    </dl>
+  </section>
+
+  <section aria-labelledby="projects-h">
+    <div class="section-head">
+      <h2 id="projects-h">Projects</h2>
+      <a href="/projects/">All projects</a>
+    </div>
+    <ProjectList projects={featured} />
+  </section>
+
+  <section aria-labelledby="work-h">
+    <div class="section-head"><h2 id="work-h">Experience</h2><a href="/resume/">Full resume</a></div>
+    <div class="panel work">
+      <p class="prose">{about}</p>
+      <ol class="timeline">
+        {experience.map((j) => (
+          <li><span class="mono">{j.period}</span><span><strong>{j.role}</strong>, {j.company}</span></li>
+        ))}
+        <li><span class="mono">{education.period}</span><span><strong>{education.degree}</strong>, {education.school}</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="explore-h">
+    <div class="section-head"><h2 id="explore-h">Other ways to look around</h2></div>
+    <ul class="cards cards-3">
+      <li class="card panel">
+        <h3>The studio</h3>
+        <p class="card-summary">Walk around a pixel room, find each project and shoot free throws.</p>
+        <p class="card-action"><a class="btn btn-solid" href="/studio/">Enter the studio</a></p>
+      </li>
+      <li class="card panel">
+        <h3>ArnavOS</h3>
+        <p class="card-summary">The same work on a small desktop, with windows and a terminal.</p>
+        <p class="card-action"><a class="btn" href="/os/">Start ArnavOS</a></p>
+      </li>
+      <li class="card panel">
+        <h3>Plain resume</h3>
+        <p class="card-summary">Everything on one page, ready to print.</p>
+        <p class="card-action"><a class="btn" href="/resume/">Read the resume</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <script>
+    const root = document.getElementById('intro-text');
+    const grid = document.getElementById('hero-grid');
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.lang-buttons button');
+    buttons.forEach((b) => {
+      b.addEventListener('click', () => {
+        const code = b.dataset.lang;
+        root?.querySelectorAll<HTMLElement>('.intro-variant').forEach((v) => {
+          const on = v.dataset.lang === code;
+          v.classList.toggle('is-active', on);
+          if (on) {
+            v.removeAttribute('aria-hidden');
+            if (grid) grid.dir = v.dir;
+          }
+          else v.setAttribute('aria-hidden', 'true');
+        });
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      });
+    });
+  </script>
+</Base>

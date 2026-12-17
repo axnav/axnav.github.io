@@ -1,0 +1,102 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { person } from '../data/resume';
+import PixelText from '../components/PixelText.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, jsonLd } = Astro.props;
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, Astro.site).href;
+const nav = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/studio/', label: 'Studio' },
+  { href: '/os/', label: 'ArnavOS' },
+  { href: '/resume/', label: 'Resume' },
+  { href: '/contact/', label: 'Contact' },
+];
+function current(href: string): 'page' | 'true' | undefined {
+  if (pathname === href) return 'page';
+  if (pathname.startsWith(href)) return 'true';
+  return undefined;
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') d.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="site-name" href="/" aria-current={pathname === '/' ? 'page' : undefined}><PixelText text={person.name} /></a>
+        <nav aria-label="Main">
+          <ul class="nav-list">
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <button type="button" class="icon-button js-only" id="theme-toggle">
+          <svg viewBox="0 0 9 9" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path class="moon" d="M3 0h3v1h-2v1h-1v4h1v1h3v-1h1v2h-1v1h-4v-1h-1v-1h-1v-5h1v-1h1z"/><path class="sun" d="M3 3h3v3h-3zM4 0h1v2h-1zM4 7h1v2h-1zM0 4h2v1h-2zM7 4h2v1h-2zM1 1h1v1h-1zM7 1h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1z"/></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>{person.name}, {person.location}</p>
+        <p><a href={`mailto:${person.email}`}>Email</a> <a href={person.linkedin}>LinkedIn</a> <a href={person.github}>GitHub</a></p>
+      </div>
+    </footer>
+    <script>
+      const btn = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      function isDark(): boolean {
+        return root.dataset.theme !== 'light';
+      }
+      function label(): void {
+        btn?.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      label();
+      btn?.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+        label();
+      });
+    </script>
+  </body>
+</html>

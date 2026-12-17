@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { person } from '../data/resume';
+---
+<Base title="Contact | Arnav Kumar" description={`Email, LinkedIn and GitHub for ${person.name}, ${person.title.toLowerCase()} in ${person.location}.`}>
+  <h1 class="page-title">Contact</h1>
+  <dl class="contact-list panel">
+    <div>
+      <dt>Email</dt>
+      <dd>
+        <a id="email-link" href={`mailto:${person.email}`}>{person.email}</a>
+        <button type="button" class="btn js-only" id="copy-btn">Copy</button>
+        <span class="small muted" id="copy-status" role="status" aria-live="polite"></span>
+      </dd>
+    </div>
+    <div><dt>LinkedIn</dt><dd><a href={person.linkedin}>{person.linkedin.replace('https://www.', '')}</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href={person.github}>{person.github.replace('https://', '')}</a></dd></div>
+  </dl>
+  <script>
+    const btn = document.getElementById('copy-btn');
+    const status = document.getElementById('copy-status');
+    const link = document.getElementById('email-link');
+    btn?.addEventListener('click', async () => {
+      const text = link?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) status.textContent = 'Copied';
+      } catch {
+        if (link) {
+          const range = document.createRange();
+          range.selectNodeContents(link);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+        }
+        if (status) status.textContent = 'Could not copy. The address is selected, so you can copy it yourself.';
+      }
+    });
+  </script>
+</Base>

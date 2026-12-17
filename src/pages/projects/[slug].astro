@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/resume';
+import FlowDiagram from '../../components/FlowDiagram.astro';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length]! },
+  }));
+}
+const { project, next } = Astro.props;
+---
+<Base title={`${project.name} | Arnav Kumar`} description={`${project.name}: ${project.summary}`}>
+  <p class="crumb"><a href="/projects/">All projects</a></p>
+  <article class="project panel">
+    <h1 class="page-title">{project.name}</h1>
+    <p class="lead">{project.kind}</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>{project.role}</dd></div>
+      {project.period && <div><dt>Year</dt><dd>{project.period}</dd></div>}
+      {project.link && <div><dt>Link</dt><dd><a href={project.link.url}>{project.link.label}</a></dd></div>}
+    </dl>
+    <h2>What I did</h2>
+    <ul class="points">
+      {project.points.map((p) => <li>{p}</li>)}
+    </ul>
+    {project.story && (
+      <section class="story" aria-labelledby="story-h">
+        <h2 id="story-h">{project.story.title}</h2>
+        <h3>The problem</h3>
+        <p class="prose">{project.story.problem}</p>
+        <FlowDiagram label="Before" rows={[project.story.before]} />
+        <h3>What I changed</h3>
+        <ul class="points">{project.story.steps.map((s) => <li>{s}</li>)}</ul>
+        <FlowDiagram label="After" rows={project.story.after} good />
+        <h3>The result</h3>
+        <p class="prose">{project.story.result}</p>
+        <p class="prose lesson">{project.story.lesson}</p>
+      </section>
+    )}
+    <h2>Stack</h2>
+    <ul class="chips">{project.stack.map((s) => <li>{s}</li>)}</ul>
+    <p class="next"><a href={`/projects/${next.slug}/`}>Next project: {next.name}</a></p>
+  </article>
+</Base>

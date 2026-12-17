@@ -1,0 +1,18 @@
+---
+import type { Project } from '../data/resume';
+import PixelText from './PixelText.astro';
+interface Props { project: Project; number: number }
+const { project, number } = Astro.props;
+---
+<li class="card panel">
+  <div class="card-top">
+    <p class="card-tag"><span class="tag"><PixelText text={`NO.${number}`} /></span> <span class="mono">{project.kind}</span></p>
+    <p class="card-figure"><span class="figure">{project.figure}</span><span class="mono">{project.figureLabel}</span></p>
+  </div>
+  <h3>{project.name}</h3>
+  <p class="card-summary">{project.summary}</p>
+  <ul class="chips" aria-label="Main tools">
+    {project.stack.slice(0, 5).map((s) => <li>{s}</li>)}
+  </ul>
+  <p class="card-action"><a class="btn" href={`/projects/${project.slug}/`}>See what I did<span class="visually-hidden"> on {project.name}</span></a></p>
+</li>

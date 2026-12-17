@@ -1,0 +1,10 @@
+---
+interface Props { label: string; rows: string[][]; good?: boolean }
+const { label, rows, good = false } = Astro.props;
+---
+<figure class:list={['flow', good && 'flow-good']}>
+  <figcaption class="mono">{label}</figcaption>
+  {rows.map((row) => (
+    <ol>{row.map((step) => <li>{step}</li>)}</ol>
+  ))}
+</figure>

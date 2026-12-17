@@ -1,0 +1,9 @@
+---
+import { projects as all, type Project } from '../data/resume';
+import ProjectRow from './ProjectRow.astro';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<ul class="cards">
+  {projects.map((p) => <ProjectRow project={p} number={all.indexOf(p) + 1} />)}
+</ul>

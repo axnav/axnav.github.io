@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import PixelText from '../components/PixelText.astro';
+import { person, projects, skills } from '../data/resume';
+
+const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
+/** In the order they sit in the room, left to right. */
+const stations = [
+  { id: 'skills', name: 'Skills', where: 'The bookshelf', kind: 'Languages, frontend, backend, mobile and testing' },
+  { id: 'agentiq', name: bySlug('agentiq').name, where: 'The desk with two monitors', kind: bySlug('agentiq').kind },
+  { id: 'taxspanner', name: bySlug('taxspanner').name, where: 'The filing cabinet', kind: bySlug('taxspanner').kind },
+  { id: 'hoopsim', name: bySlug('hoopsim').name, where: 'The hoop and free-throw line', kind: bySlug('hoopsim').kind },
+  { id: 'fire-safety-research-society', name: bySlug('fire-safety-research-society').name, where: 'The fire extinguisher', kind: bySlug('fire-safety-research-society').kind },
+  { id: 'zaggle-propel', name: bySlug('zaggle-propel').name, where: 'The shelf with gifts and a phone', kind: bySlug('zaggle-propel').kind },
+  { id: 'contact', name: 'Contact', where: 'The door and the mailbox', kind: 'Email, LinkedIn and GitHub' },
+];
+const project = (id: string) => projects.find((p) => p.slug === id);
+---
+<Base
+  title="The studio, a walkable pixel room | Arnav Kumar"
+  description="Walk around a small pixel room to find Arnav Kumar's projects and skills, then try a free-throw game. Every station is also a button."
+>
+  <header class="studio-head">
+    <h1 class="studio-title"><PixelText text="The studio" class="studio-pt" /></h1>
+    <p class="lead">A small room with one object for each project. Walk up to something to open it, or take a shot at the hoop.</p>
+    <p class="actions">
+      <a class="btn btn-solid" href="/os/">Open ArnavOS</a>
+      <a class="btn" href="/resume/">Read the resume</a>
+    </p>
+  </header>
+
+  <div class="studio-js studio-grid">
+    <section class="panel room-panel" aria-labelledby="room-h">
+      <h2 id="room-h" class="visually-hidden">The room</h2>
+      <canvas
+        id="studio-canvas"
+        class="room-canvas"
+        width="320"
+        height="208"
+        tabindex="0"
+        role="application"
+        aria-label="The studio, a pixel room with seven stations. Use the arrow keys or W, A, S, D to walk, E or Enter to open the nearest station. The same stations are listed as buttons beside the room."
+      ></canvas>
+      <p class="room-help small muted">Walk with the arrow keys or W, A, S, D. Press E or Enter to open the highlighted object, Escape to close it. On a touch screen, tap the floor to walk and tap an object to open it.</p>
+    </section>
+    <aside class="panel stations" aria-labelledby="stations-h">
+      <h2 id="stations-h">Stations</h2>
+      <p class="mono station-count" id="studio-count">0 of {stations.length} found</p>
+      <ul class="station-list">
+        {stations.map((s) => (
+          <li>
+            <button type="button" class="station-btn" data-station={s.id}>
+              <span class="station-name">{s.name}<span class="station-done" hidden> (Visited)</span></span>
+              <span class="station-where small muted">{s.where}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+  <p class="visually-hidden" id="studio-live" aria-live="polite"></p>
+
+  <section class="studio-nojs panel" aria-labelledby="nojs-h">
+    <h2 id="nojs-h">What is in the studio</h2>
+    <p>The room needs JavaScript. Here is the same work as plain pages.</p>
+    <ul class="points">
+      <li><a href="/resume/">Resume</a>, with skills and experience</li>
+      {projects.map((p) => <li><a href={`/projects/${p.slug}/`}>{p.name}</a>: {p.kind}</li>)}
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+  </section>
+
+  <dialog id="studio-dialog" class="studio-dialog">
+    <div class="dlg-body">
+      <button type="button" class="btn dlg-close" data-close>Close</button>
+      {stations.map((s) => {
+        const p = project(s.id);
+        return (
+          <section data-station={s.id} hidden>
+            <h2 id={`st-title-${s.id}`}>{s.name}</h2>
+            {p ? (
+              <>
+                <p class="lead">{p.kind}</p>
+                <dl class="facts">
+                  <div><dt>Role</dt><dd>{p.role}</dd></div>
+                  {p.period && <div><dt>Year</dt><dd>{p.period}</dd></div>}
+                  {p.link && <div><dt>Link</dt><dd><a href={p.link.url}>{p.link.label}</a></dd></div>}
+                </dl>
+                <ul class="points">{p.points.map((pt) => <li>{pt}</li>)}</ul>
+                {p.slug === 'hoopsim' && (
+                  <div class="dlg-game">
+                    <h3>Free throws</h3>
+                    <div data-freethrow></div>
+                  </div>
+                )}
+                <p class="actions"><a class="btn btn-solid" href={`/projects/${p.slug}/`}>Read the project page</a></p>
+              </>
+            ) : s.id === 'skills' ? (
+              <>
+                <p class="lead">What I work with</p>
+                <dl class="skills">
+                  {skills.map((g) => <div><dt>{g.group}</dt><dd>{g.items.join(', ')}</dd></div>)}
+                </dl>
+                <p class="actions"><a class="btn btn-solid" href="/resume/">Read the resume</a></p>
+              </>
+            ) : (
+              <>
+                <p class="lead">{person.title}, {person.location}</p>
+                <dl class="contact-list">
+                  <div><dt>Email</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
+                  <div><dt>LinkedIn</dt><dd><a href={person.linkedin}>LinkedIn profile</a></dd></div>
+                  <div><dt>GitHub</dt><dd><a href={person.github}>GitHub profile</a></dd></div>
+                </dl>
+                <p class="actions"><a class="btn btn-solid" href="/contact/">Open the contact page</a></p>
+              </>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  </dialog>
+
+  <script>
+    import '../scripts/studio/main';
+  </script>
+</Base>
+
+<style is:global>
+  .studio-head { margin-block-end: 1.5rem; }
+  .studio-title { margin: 0 0 1rem; line-height: 0; font-size: 1rem; }
+  .studio-pt { --dot: 4px; color: var(--ink); }
+  .studio-head .actions { margin-block-end: 0; }
+  .studio-nojs { max-inline-size: 44rem; }
+  html.js .studio-nojs { display: none; }
+  html:not(.js) .studio-js, html:not(.js) .studio-dialog { display: none; }
+  .studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.25rem; align-items: start; }
+  .room-panel { padding: 0.75rem; min-inline-size: 0; }
+  .room-canvas { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 320 / 208; image-rendering: pixelated; border: 1px solid var(--line); background: var(--inset); cursor: default; }
+  .room-canvas:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  .room-help { margin: 0.75rem 0 0; max-inline-size: 70ch; }
+  .stations h2 { font-size: 1.25rem; margin-block: 0 0.25rem; }
+  .station-count { margin: 0 0 0.75rem; color: var(--good); }
+  .station-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .station-btn {
+    display: grid; gap: 0.125rem; inline-size: 100%; text-align: start; font: inherit; line-height: 1.35;
+    padding: 0.625rem 0.75rem; background: var(--surface); color: var(--ink); border: 1px solid var(--edge);
+    box-shadow: 2px 2px 0 var(--shadow); cursor: pointer; min-block-size: 2.75rem;
+  }
+  .station-btn:hover { background: var(--inset); }
+  .station-btn:active { translate: 2px 2px; box-shadow: none; }
+  .station-name { font-weight: 650; }
+  .station-done { font-weight: 500; color: var(--good); font-size: 0.8125rem; }
+  .studio-dialog {
+    inline-size: min(42rem, calc(100vw - 1.5rem)); max-block-size: calc(100dvh - 1.5rem); padding: 0; margin: auto;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--edge); box-shadow: 4px 4px 0 var(--shadow); overflow: auto;
+  }
+  .studio-dialog::backdrop { background: rgb(12 11 18 / 0.72); }
+  .dlg-body { padding: clamp(1rem, 4vw, 1.75rem); position: relative; }
+  .dlg-close { float: inline-end; margin-inline-start: 1rem; margin-block-end: 0.5rem; padding: 0.5rem 0.875rem; }
+  .studio-dialog h2 { margin-block: 0 0.25rem; font-size: 1.5rem; }
+  .studio-dialog .lead { margin-block-end: 1rem; }
+  .studio-dialog .facts { max-inline-size: none; }
+  .studio-dialog .facts > div { grid-template-columns: 4rem 1fr; }
+  .studio-dialog .skills > div { grid-template-columns: 9rem 1fr; }
+  .studio-dialog .contact-list > div { grid-template-columns: 5rem 1fr; padding-block: 0.625rem; }
+  .studio-dialog .points { max-inline-size: none; }
+  .studio-dialog [hidden] { display: none; }
+  .dlg-game { border-block-start: 1px solid var(--line); padding-block-start: 1rem; margin-block: 1rem; }
+  .dlg-game h3 { margin-block-end: 0.75rem; }
+  .dlg-game .ft { max-inline-size: 28rem; }
+  @media (max-width: 56rem) {
+    .studio-grid { grid-template-columns: minmax(0, 1fr); }
+    .station-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 34rem) {
+    .station-list { grid-template-columns: minmax(0, 1fr); }
+    .studio-dialog .skills > div { grid-template-columns: 1fr; gap: 0; }
+    .studio-dialog .contact-list > div { grid-template-columns: 1fr; gap: 0.125rem; }
+  }
+</style>

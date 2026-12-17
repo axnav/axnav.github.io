@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { projects } from '../../data/resume';
+---
+<Base title="Projects | Arnav Kumar" description="Projects by Arnav Kumar: an AI platform, a tax filing product, a rewards SDK, a basketball simulator and a non-profit website.">
+  <h1 class="page-title">Projects</h1>
+  <ProjectList projects={projects} />
+</Base>
