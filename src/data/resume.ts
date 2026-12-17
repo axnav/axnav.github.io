@@ -13,6 +13,8 @@ export interface Project {
   points: string[];
   stack: string[];
   link?: { label: string; url: string };
+  /** A version visitors can try in the browser. Shown as a button on the project page. */
+  play?: { label: string; url: string; note: string };
   /** A longer story for the project page: what was wrong, what I did, what changed. */
   story?: { title: string; problem: string; steps: string[]; result: string; lesson: string; before: string[]; after: string[][] };
   /** The whole product, not only my part. `mine` says what I did there; without it, the team built it. */
@@ -282,6 +284,7 @@ export const projects: Project[] = [
     ],
     stack: ['Go', 'React', 'TypeScript', 'Tailwind CSS', 'Vite'],
     link: { label: 'Source on GitHub', url: 'https://github.com/axnav/hoop-sims' },
+    play: { label: 'Play HoopSim', url: 'https://axnav.github.io/hoop-sims/', note: 'Runs in your browser. No sign-up. The first visit downloads about 4 MB.' },
     onResume: false,
   },
   {

@@ -23,6 +23,9 @@ const { project, next } = Astro.props;
       {project.period && <div><dt>Year</dt><dd>{project.period}</dd></div>}
       {project.link && <div><dt>Link</dt><dd><a href={project.link.url}>{project.link.label}</a></dd></div>}
     </dl>
+    {project.play && (
+      <p class="play"><a class="btn btn-solid" href={project.play.url}>{project.play.label}</a> <span>{project.play.note}</span></p>
+    )}
     {project.caseStudy && (
       <section aria-labelledby="case-h">
         <h2 id="case-h">The whole product</h2>
