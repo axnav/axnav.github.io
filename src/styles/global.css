@@ -320,7 +320,9 @@ html:not(.js) .js-only { display: none !important; }
 /* Print: used by the Print button, the browser, and the PDF script */
 @media print {
   @page { size: A4; margin: 13mm 15mm; }
-  :root, :root[data-theme='light'] {
+  /* color-scheme also colours the page margins, so a dark one prints black borders. */
+  :root, :root[data-theme='light'], :root[data-theme='dark'] {
+    color-scheme: light;
     --bg: #fff; --surface: #fff; --ink: #000; --muted: #222; --line: #999; --accent: #000; --inset: #fff; --good: #000; --primary: #000;
   }
   html, body { background: #fff !important; color: #000 !important; }

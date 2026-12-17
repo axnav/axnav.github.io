@@ -133,9 +133,11 @@ export const projects: Project[] = [
     role: 'Frontend Lead, with backend ownership of Engineering Analytics',
     points: [
       'Designed and led the revamp of a 40-screen product with a token-based theme system, the team’s architecture standards and 25+ features.',
-      'Moved 7,500+ strings into English, Arabic and Hindi, with a full right-to-left layout for Arabic.',
+      'Moved 7,500+ strings into English, Arabic and Hindi, with a full right-to-left layout for Arabic and a build check that catches missing translations.',
       'Built Engineering Analytics end to end on the backend: GitHub pull requests, reviews and Jira issues flow into PostgreSQL with checkpointed sync, and Celery monitors compute cycle time and throughput.',
       'Fixed a bottleneck that froze chat during syncs by giving ingestion its own JSON-RPC client. Calls stayed under 0.1s through a 148s backfill.',
+      'Built the screens for CRM field mapping and health scans, much of the solution pack catalogue and editor, versioned sign-up consent, the admin audit log and answer ratings.',
+      'Built the public marketing website in all three languages.',
     ],
     caseStudy: {
       when: 'September to December 2026',
@@ -244,6 +246,7 @@ export const projects: Project[] = [
     points: [
       'Turned enterprise client onboarding into a configuration change, with a white-labelled registration and login journey on one codebase.',
       'Owned a React Native SDK and Android AAR covering 20+ screens from deals to checkout, with integration docs and a sample app.',
+      'Added live reload to the SDK’s test app, so a screen change shows on save instead of after a full rebuild and reinstall.',
       'Integrated a new payment gateway, streamed uploads to AWS S3, and built paginated order, deal and wallet reports with CSV export.',
     ],
     story: {
