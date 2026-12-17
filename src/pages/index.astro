@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
-import HeroArt from '../components/HeroArt.astro';
+import Portrait from '../components/Portrait.astro';
 import { person, about, education, experience, intro, metrics, projects } from '../data/resume';
 import { pickFeatured } from '../lib/featured';
 
@@ -23,7 +23,7 @@ const jsonLd = {
 >
   <section class="panel hero" aria-labelledby="intro-name">
     <div class="hero-grid" id="hero-grid">
-      <HeroArt />
+      <Portrait />
       <div>
         <div class="intro-stack" id="intro-text">
           {langs.map(([code, t], i) => (

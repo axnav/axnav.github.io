@@ -20,6 +20,11 @@ const nav = [
   { href: '/resume/', label: 'Resume' },
   { href: '/contact/', label: 'Contact' },
 ];
+/** Two ways through the same site. */
+const ways = [
+  { href: '/', label: 'Play', on: ['/', '/studio/', '/os/'].includes(pathname) },
+  { href: '/about/', label: 'Read', on: pathname === '/about/' },
+];
 function current(href: string): 'page' | 'true' | undefined {
   if (pathname === href) return 'page';
   if (pathname.startsWith(href)) return 'true';
@@ -27,7 +32,7 @@ function current(href: string): 'page' | 'true' | undefined {
 }
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,7 +45,7 @@ function current(href: string): 'page' | 'true' | undefined {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <script is:inline>
       (function () {
         var d = document.documentElement;
@@ -64,6 +69,9 @@ function current(href: string): 'page' | 'true' | undefined {
               <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>
             ))}
           </ul>
+        </nav>
+        <nav class="ways" aria-label="Play or read">
+          {ways.map((w) => <a href={w.href} aria-current={w.on ? (pathname === w.href ? 'page' : 'true') : undefined}>{w.label}</a>)}
         </nav>
         <button type="button" class="icon-button js-only" id="theme-toggle">
           <svg viewBox="0 0 9 9" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path class="moon" d="M3 0h3v1h-2v1h-1v4h1v1h3v-1h1v2h-1v1h-4v-1h-1v-1h-1v-5h1v-1h1z"/><path class="sun" d="M3 3h3v3h-3zM4 0h1v2h-1zM4 7h1v2h-1zM0 4h2v1h-2zM7 4h2v1h-2zM1 1h1v1h-1zM7 1h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1z"/></svg>

@@ -1,0 +1,73 @@
+---
+import '../../styles/demos.css';
+import { SEGMENTS, layoutSegments, totalHours } from '../../scripts/demos/cycle';
+
+const placed = layoutSegments();
+const start = totalHours({ draft: false, closed: false });
+---
+<div class="cycle" data-demo="cycle">
+  <noscript><p class="nojs">This demo needs JavaScript.</p></noscript>
+  <div class="demo-ui" hidden>
+    <svg width="0" height="0" class="hatch-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" class="hatch-line"></path>
+        </pattern>
+      </defs>
+    </svg>
+    <p class="cycle-title">One pull request, from opened to merged</p>
+    <p class="big-number"><span aria-hidden="true"><span data-role="hours">{start}</span> h</span></p>
+    <p class="big-label">cycle time</p>
+
+    <div class="cycle-bar">
+      {placed.map((p) => (
+        <div class="seg-bar" aria-hidden="true" data-seg={p.id} style={`inset-inline-start: ${p.startPct}%; inline-size: ${p.widthPct}%`}>
+          <svg class="hatch" focusable="false"><rect width="100%" height="100%" fill="url(#hatch)"></rect></svg>
+        </div>
+      ))}
+      <ul class="seg-labels">
+        {placed.map((p) => {
+          const seg = SEGMENTS.find((s) => s.id === p.id);
+          if (!seg) return null;
+          return (
+            <li
+              class={`seg-label seg-${seg.tier}`}
+              data-seg={p.id}
+              style={`inset-inline-start: ${p.startPct}%; inline-size: ${p.labelPct}%`}
+            >
+              <span class="seg-name">{seg.name}</span>
+              <span class="num">{seg.hours} h</span>
+              {seg.note && <span class="muted">{seg.note}</span>}
+              {seg.skipBy && <span class="seg-flag" data-flag={p.id} hidden>not counted</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="switches">
+      <label class="switch">
+        <input type="checkbox" role="switch" data-role="skip-draft" />
+        <span>Leave out time as a draft</span>
+      </label>
+      <label class="switch">
+        <input type="checkbox" role="switch" data-role="skip-closed" />
+        <span>Leave out time spent closed</span>
+      </label>
+    </div>
+    <p class="visually-hidden" data-role="status" role="status" aria-live="polite"></p>
+
+    <div class="median-block">
+      <p class="cycle-title">The team's median</p>
+      <label class="range-label" for="pr-count">Pull requests in the sample: <output class="num" data-role="count-out">12</output></label>
+      <input id="pr-count" class="range" type="range" min="1" max="20" value="12" data-role="count" />
+      <p class="not-enough" data-role="not-enough" hidden></p>
+      <div class="plot" data-role="plot"></div>
+    </div>
+    <p class="note">Made-up data. The rules are the ones I built.</p>
+  </div>
+</div>
+<script>
+  import { initCycle } from '../../scripts/demos/cycleView';
+  document.querySelectorAll<HTMLElement>('[data-demo="cycle"]').forEach(initCycle);
+</script>

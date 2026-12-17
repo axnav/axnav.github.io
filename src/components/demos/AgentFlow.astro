@@ -1,0 +1,38 @@
+---
+import '../../styles/demos.css';
+import { STEPS } from '../../scripts/demos/agentFlow';
+---
+<div class="agent-flow" data-demo="flow">
+  <noscript><p class="nojs">The steps are, in order: {STEPS.map((s) => s.name).join(', ')}.</p></noscript>
+  <div class="demo-ui" hidden>
+    <ol class="flow-row">
+      {STEPS.map((s) => (
+        <li class="flow-step" data-step={s.id}>
+          {s.id === 'tool' && (
+            <div class="loop" aria-hidden="true">
+              <svg viewBox="0 0 120 36" focusable="false"><path d="M12 36V18Q12 4 26 4H94Q108 4 108 18V30" class="loop-line"></path><path d="M102 24L108 32L114 24" class="loop-line"></path></svg>
+              <span>repeat until done</span>
+            </div>
+          )}
+          <p class="flow-box" data-box={s.id}>{s.name}</p>
+          {s.mine ? (
+            <p class="own own-mine"><strong>My work</strong><span>{s.mine}</span></p>
+          ) : (
+            <p class="own own-team">Built by the team</p>
+          )}
+        </li>
+      ))}
+    </ol>
+    <p class="own own-mine own-wide"><strong>My work</strong><span>Engineering Analytics: delivery metrics built from the same GitHub and Jira activity</span></p>
+
+    <div class="flow-controls">
+      <button type="button" class="btn" data-role="ask">Ask a question</button>
+      <p class="flow-question">Sample question: Which pull requests have waited longest for review?</p>
+    </div>
+    <p class="flow-line" data-role="status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<script>
+  import { initFlow } from '../../scripts/demos/agentFlowView';
+  document.querySelectorAll<HTMLElement>('[data-demo="flow"]').forEach(initFlow);
+</script>

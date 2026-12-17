@@ -1,0 +1,71 @@
+/* The two demos: cycle time (About) and the agent flow (AgentIQ case study). */
+.cycle [hidden], .agent-flow [hidden] { display: none !important; }
+.cycle p, .agent-flow p { margin: 0; }
+
+/* Cycle time */
+.cycle { padding: clamp(1rem, 3vw, 1.5rem); background: var(--inset); }
+.cycle-title { font-size: 1.0625rem; font-weight: 650; }
+.cycle .big-number { margin-block-start: 0.5rem; font-family: var(--mono); font-size: 2.75rem; font-weight: 600; line-height: 1.2; color: var(--good); }
+.big-label, .cycle .muted { color: var(--muted); }
+.hatch-defs { position: absolute; }
+.cycle-bar { position: relative; block-size: 232px; margin-block: 1rem; }
+.seg-bar { position: absolute; inset-block-start: 88px; block-size: 48px; border-inline: 1px solid var(--inset); background: var(--ink); transition: background-color 150ms; }
+.seg-bar.is-off { background: var(--inset); outline: 1px dashed var(--muted); outline-offset: -1px; }
+.hatch { display: none; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.is-off > .hatch { display: block; }
+.hatch-line { fill: none; stroke: var(--muted); stroke-width: 2; }
+.seg-labels { list-style: none; margin: 0; padding: 0; }
+.seg-label { position: absolute; display: grid; align-content: start; padding-inline: 0.5rem 0.25rem; border-inline-start: 2px solid var(--ink); font-size: 0.875rem; line-height: 1.35; }
+.seg-top { inset-block-end: 150px; }
+.seg-bottom { inset-block-start: 142px; }
+.seg-name, .seg-flag { font-weight: 650; }
+.switches { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+.switch { display: inline-flex; align-items: center; gap: 0.75rem; min-block-size: 2.75rem; cursor: pointer; }
+.switch input { appearance: none; flex: none; position: relative; inline-size: 3rem; block-size: 1.75rem; margin: 0; border: 1px solid var(--edge); background: var(--surface); cursor: pointer; }
+.switch input::before { content: ''; position: absolute; inset-block-start: 4px; inset-inline-start: 4px; inline-size: 18px; block-size: 18px; background: var(--ink); transition: translate 150ms; }
+.switch input:checked { background: var(--primary); }
+.switch input:checked::before { translate: 20px 0; background: var(--on-primary); }
+.median-block { margin-block-start: 1.25rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); }
+.range-label { display: block; margin-block-start: 0.5rem; }
+.range { display: block; inline-size: 100%; min-block-size: 2.75rem; margin: 0; accent-color: var(--primary); }
+.cycle .not-enough { margin-block: 0.5rem; color: var(--primary); font-weight: 650; }
+[data-theme='light'] .cycle .not-enough { color: var(--ink); }
+.plot { position: relative; inline-size: 100%; margin-block-start: 0.5rem; }
+.plot::after { content: ''; position: absolute; inset-inline: 0; inset-block-end: 32px; border-block-start: 1px solid var(--muted); }
+.dot { position: absolute; inline-size: 16px; block-size: 16px; background: var(--ink); }
+.tick { position: absolute; transform: translateX(-50%); font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
+.tick-start { transform: none; }
+.tick-end { transform: translateX(calc(-100% + 8px)); }
+.mark { position: absolute; inset-block: 0 32px; inline-size: 0; border-inline-start: 1px solid var(--ink); }
+.mark-median { border-inline-start: 3px solid var(--good); }
+/* The average line starts below the median label, so it never crosses the text. */
+.mark-mean { inset-block-start: 1.75rem; }
+.mark-label { position: absolute; inset-inline-start: 0.5rem; font-size: 0.875rem; font-weight: 650; white-space: nowrap; }
+.mark-median .mark-label { color: var(--good); }
+.mark-top { inset-block-start: 0; }
+.mark-bottom { inset-block-end: 0; }
+.mark-flip { inset-inline: auto 0.5rem; }
+.cycle .note { margin-block-start: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Agent flow */
+.flow-row { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.flow-step { position: relative; display: grid; gap: 0.5rem; align-content: start; }
+.flow-box { position: relative; display: grid; align-items: center; min-block-size: 3.5rem; padding: 0.75rem; border: 1px solid var(--edge); background: var(--inset); font-weight: 650; line-height: 1.3; }
+.flow-box[aria-current='step'] { background: var(--primary); color: var(--on-primary); }
+.loop { display: flex; align-items: flex-end; gap: 0.5rem; font-size: 0.875rem; white-space: nowrap; }
+.loop svg { display: block; inline-size: 96px; block-size: 36px; }
+.loop-line { fill: none; stroke: var(--ink); stroke-width: 2; }
+.own { display: grid; gap: 0.25rem; align-content: start; padding: 0.625rem; font-size: 0.875rem; line-height: 1.45; }
+.own-mine { border: 1px solid var(--good); }
+.own-mine strong { color: var(--good); }
+.own-team { border: 1px dashed var(--muted); color: var(--muted); }
+.agent-flow .own-wide { margin-block-start: 1rem; }
+.flow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-block-start: 1.5rem; }
+.flow-question { color: var(--muted); }
+.agent-flow .flow-line { min-block-size: 3.2em; margin-block-start: 0.75rem; }
+@media (min-width: 60rem) {
+  .flow-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; padding-block-start: 2.5rem; }
+  .flow-box { min-block-size: 4.5rem; }
+  .flow-step:not(:last-child) .flow-box::after { content: ''; position: absolute; inset-block-start: 50%; inset-inline-start: 100%; inline-size: 1.25rem; border-block-start: 2px solid var(--muted); }
+  .loop { position: absolute; inset-block-start: -42px; inset-inline-start: 0; }
+}

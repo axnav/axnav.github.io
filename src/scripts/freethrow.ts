@@ -9,17 +9,20 @@ const BEST_KEY = 'freethrow-best';
 const STYLE_ID = 'freethrow-styles';
 const CSS = `
 .ft{display:grid;gap:.75rem;min-inline-size:0;max-inline-size:100%}
-.ft canvas{display:block;inline-size:100%;block-size:auto;aspect-ratio:${CW}/${CHH};image-rendering:pixelated;border:1px solid var(--line,#4a4763);background:var(--inset,#201e2f);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.ft canvas:focus-visible{outline:2px solid var(--primary,#f08a3c);outline-offset:2px}
+.ft canvas{display:block;inline-size:100%;block-size:auto;aspect-ratio:${CW}/${CHH};image-rendering:pixelated;border:1px solid var(--line,#2b4359);background:var(--inset,#0d1b29);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ft canvas:focus-visible{outline:2px solid var(--primary,#6cb0ff);outline-offset:2px}
 .ft-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
-.ft-btn{font:inherit;font-size:.9375rem;font-weight:600;line-height:1.2;padding:.75rem 1.25rem;border:1px solid var(--edge,#d8d2c4);background:var(--surface,#2a2840);color:var(--ink,#f3ede2);box-shadow:2px 2px 0 var(--shadow,#0c0b12);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ft-btn{font:inherit;font-size:.9375rem;font-weight:600;line-height:1.2;padding:.75rem 1.25rem;border:1px solid var(--edge,#d8d2c4);background:var(--surface,#1d3347);color:var(--ink,#f3ede2);box-shadow:2px 2px 0 var(--shadow,#04090f);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .ft-btn:active{translate:2px 2px;box-shadow:none}
-.ft-btn.ft-solid{background:var(--primary,#f08a3c);color:var(--on-primary,#16141c)}
+.ft-btn.ft-solid{background:var(--primary,#6cb0ff);color:var(--on-primary,#16141c)}
 .ft-btn[disabled]{opacity:.5;cursor:default;box-shadow:none}
 .ft-btn[hidden]{display:none}
 .ft-score{margin:0;font-family:var(--mono,ui-monospace,monospace);font-size:.8125rem;color:var(--ink,#f3ede2);overflow-wrap:anywhere}
-.ft-msg{margin:0;font-size:.9375rem;color:var(--muted,#b9b3c9);min-block-size:2.9em}
+.ft-msg{margin:0;font-size:.9375rem;color:var(--muted,#a9bccf);min-block-size:2.9em}
 `;
+
+/** The ball, rim and player keep their own colour in both themes. */
+const ORANGE = '#f08a3c';
 
 interface Tokens { inset: string; surface: string; line: string; ink: string; muted: string; primary: string; onPrimary: string; accent: string; good: string; edge: string }
 
@@ -70,8 +73,8 @@ export function mountFreeThrow(host: HTMLElement): () => void {
     const cs = getComputedStyle(wrap);
     const v = (n: string, d: string): string => cs.getPropertyValue(n).trim() || d;
     tk = {
-      inset: v('--inset', '#201e2f'), surface: v('--surface', '#2a2840'), line: v('--line', '#4a4763'), ink: v('--ink', '#f3ede2'),
-      muted: v('--muted', '#b9b3c9'), primary: v('--primary', '#f08a3c'), onPrimary: v('--on-primary', '#16141c'),
+      inset: v('--inset', '#0d1b29'), surface: v('--surface', '#1d3347'), line: v('--line', '#2b4359'), ink: v('--ink', '#f3ede2'),
+      muted: v('--muted', '#a9bccf'), primary: v('--primary', '#6cb0ff'), onPrimary: v('--on-primary', '#16141c'),
       accent: v('--accent', '#7cc7e8'), good: v('--good', '#74c69d'), edge: v('--edge', '#d8d2c4'),
     };
   }
@@ -161,7 +164,7 @@ export function mountFreeThrow(host: HTMLElement): () => void {
     rect(BOARD_X + BOARD_W, BOARD_TOP, 4, BOARD_BOTTOM - BOARD_TOP, tk.surface);
     rect(BOARD_X + BOARD_W, BOARD_TOP, 4, 1, tk.edge);
     rect(BOARD_X + BOARD_W, BOARD_BOTTOM - 1, 4, 1, tk.edge);
-    rect(BOARD_X - 1, RIM_Y - 14, 1, 14, tk.primary);
+    rect(BOARD_X - 1, RIM_Y - 14, 1, 14, ORANGE);
     // Rim and net.
     const sway = netT > 0 && !reduced.matches ? Math.round(Math.sin(netT * 30) * 1.5) : 0;
     for (let i = 0; i < 9; i++) {
@@ -169,29 +172,29 @@ export function mountFreeThrow(host: HTMLElement): () => void {
       const r = RIM_BACK - 2 - Math.floor(i / 2) + (i > 2 ? sway : 0);
       for (let x = l + (i % 2); x <= r; x += 2) rect(x, RIM_Y + 2 + i, 1, 1, tk.muted);
     }
-    rect(RIM_FRONT - 1, RIM_Y - 1, RIM_BACK - RIM_FRONT + 3, 3, tk.primary);
+    rect(RIM_FRONT - 1, RIM_Y - 1, RIM_BACK - RIM_FRONT + 3, 3, ORANGE);
     // Player: a figure in an orange hoodie.
     const [bx, by] = ballPos();
     const sx = 47;
     const sy = 93;
     const [hx, hy] = hand();
     const lean = Math.round((1 - (hy - RELEASE[1]) / 14) * 2);
-    rect(40, GROUND - 14, 4, 14, '#2c3350');
-    rect(46, GROUND - 14, 4, 14, '#2c3350');
+    rect(40, GROUND - 14, 4, 14, '#23405a');
+    rect(46, GROUND - 14, 4, 14, '#23405a');
     rect(39, GROUND - 2, 6, 2, '#f4ecd8');
     rect(45, GROUND - 2, 7, 2, '#f4ecd8');
-    rect(38 + lean, 90, 14, 16, tk.primary);
+    rect(38 + lean, 90, 14, 16, ORANGE);
     rect(38 + lean, 90, 2, 16, '#b95a1e');
     rect(41 + lean, 100, 8, 4, '#b95a1e');
-    rect(39 + lean, 76, 12, 14, tk.primary);
+    rect(39 + lean, 76, 12, 14, ORANGE);
     rect(39 + lean, 76, 12, 2, '#ffa35c');
-    rect(44 + lean, 80, 7, 8, '#3a2230');
+    rect(44 + lean, 80, 7, 8, '#22303e');
     rect(46 + lean, 82, 5, 6, '#f0c09a');
-    rect(48 + lean, 83, 1, 1, '#3a2230');
+    rect(48 + lean, 83, 1, 1, '#22303e');
     line(sx + lean, sy, hx - 1, hy + 1, '#b95a1e', 3);
-    line(sx + lean, sy - 1, hx - 1, hy, tk.primary, 2);
+    line(sx + lean, sy - 1, hx - 1, hy, ORANGE, 2);
     // Ball.
-    disc(bx, by, BALL_R, tk.primary);
+    disc(bx, by, BALL_R, ORANGE);
     seam(Math.round(bx), Math.round(by));
     // Shot tracker.
     for (let i = 0; i < ROUND; i++) {

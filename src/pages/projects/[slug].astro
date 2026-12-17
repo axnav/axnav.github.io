@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/resume';
 import FlowDiagram from '../../components/FlowDiagram.astro';
+import AgentFlow from '../../components/demos/AgentFlow.astro';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({
@@ -18,10 +19,29 @@ const { project, next } = Astro.props;
     <p class="lead">{project.kind}</p>
     <dl class="facts">
       <div><dt>Role</dt><dd>{project.role}</dd></div>
+      {project.caseStudy && <div><dt>When</dt><dd>{project.caseStudy.when}</dd></div>}
       {project.period && <div><dt>Year</dt><dd>{project.period}</dd></div>}
       {project.link && <div><dt>Link</dt><dd><a href={project.link.url}>{project.link.label}</a></dd></div>}
     </dl>
-    <h2>What I did</h2>
+    {project.caseStudy && (
+      <section aria-labelledby="case-h">
+        <h2 id="case-h">The whole product</h2>
+        {project.caseStudy.intro.map((t) => <p class="prose">{t}</p>)}
+        <div class="case">
+          {project.caseStudy.areas.map((a) => (
+            <div>
+              <h3>{a.title}</h3>
+              <div>
+                <p>{a.text}</p>
+                {a.mine ? <p class="case-mine"><strong>My part</strong> {a.mine}</p> : <p class="case-team">Built by the team</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="prose lesson">{project.caseStudy.learned}</p>
+      </section>
+    )}
+    <h2>{project.caseStudy ? 'My work in short' : 'What I did'}</h2>
     <ul class="points">
       {project.points.map((p) => <li>{p}</li>)}
     </ul>
@@ -37,6 +57,13 @@ const { project, next } = Astro.props;
         <h3>The result</h3>
         <p class="prose">{project.story.result}</p>
         <p class="prose lesson">{project.story.lesson}</p>
+      </section>
+    )}
+    {project.slug === 'agentiq' && (
+      <section class="story" aria-labelledby="flow-h">
+        <h2 id="flow-h">How AgentIQ answers a question</h2>
+        <p class="prose">AgentIQ is a team product. Its agent is built with LangGraph by my teammates. This is how it works, and where my work fits.</p>
+        <AgentFlow />
       </section>
     )}
     <h2>Stack</h2>

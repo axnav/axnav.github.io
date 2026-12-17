@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import Portrait from '../components/Portrait.astro';
+import CycleDemo from '../components/demos/CycleDemo.astro';
+import { person, aboutMe, intro, projects, experience, education, skills } from '../data/resume';
+
+const find = (slug: string) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) throw new Error(`Missing project: ${slug}`);
+  return p;
+};
+const work = [
+  {
+    project: find('agentiq'),
+    part: 'I led the frontend revamp of 40 screens, moved the text into English, Arabic and Hindi, and built Engineering Analytics, the backend that turns GitHub and Jira activity into delivery metrics.',
+    hard: 'Making the numbers honest. Draft time and closed time can make work look slower than it was, one very slow pull request can distort the result, and too little data should never give a confident number.',
+    result: 'Imports carry on from where they stopped, and chat calls stayed under 0.1s while one was running.',
+  },
+  {
+    project: find('taxspanner'),
+    part: 'I was the primary engineer for the self-filing journey, covering ITR-1, ITR-2 and ITR-4 returns, with auto-save and prefilled data.',
+    hard: 'It is a live product with a short season, so production issues had to be fixed quickly. An error at the end of a long return could also be in any section.',
+    result: 'Choosing an error now opens the form that needs fixing.',
+  },
+  {
+    project: find('zaggle-propel'),
+    part: 'I owned a React Native SDK of 20+ screens, from deals to checkout, that other apps can embed. I also worked on the web platform.',
+    hard: 'The deadline was tight, and every small change meant rebuilding and reinstalling the package.',
+    result: 'I added live reload, so a change to a screen shows on the phone as soon as the file is saved.',
+  },
+];
+const also = [find('hoopsim'), find('fire-safety-research-society')];
+---
+<Base
+  title={`About ${person.name}, ${person.title.toLowerCase()}`}
+  description={`Get to know ${person.name}: how it started, how the work gets done, and selected projects.`}
+>
+  <section class="panel hero" aria-labelledby="about-name">
+    <div class="hero-grid">
+      <Portrait />
+      <div>
+        <h1 class="name" id="about-name">Hi, I’m Arnav.</h1>
+        <p class="intro-line">{intro.en.line}</p>
+        <p class="intro-detail">{intro.en.detail}</p>
+        <p class="actions">
+          <a class="btn btn-solid" href={`mailto:${person.email}`}>Email me</a>
+          <a class="btn" href="/Arnav-Kumar-Resume.pdf" download>Download resume (PDF)</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="me-h">
+    <div class="section-head"><h2 id="me-h">About me</h2></div>
+    <div class="panel about-grid">
+      {aboutMe.map((a) => (
+        <div>
+          <h3>{a.title}</h3>
+          <div class="about-words">{a.text.map((t) => <p>{t}</p>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="work-h">
+    <div class="section-head"><h2 id="work-h">Selected work</h2><a href="/projects/">All projects</a></div>
+    <div class="stories">
+      {work.map(({ project, part, hard, result }) => (
+        <article class="panel">
+          <h3>{project.name}</h3>
+          <p class="lead">{project.kind}</p>
+          <dl class="work-facts">
+            <div><dt>My part</dt><dd>{part}</dd></div>
+            <div><dt>The hard part</dt><dd>{hard}</dd></div>
+            <div><dt>The result</dt><dd>{result}</dd></div>
+          </dl>
+          {project.slug === 'agentiq' && <CycleDemo />}
+          <p class="card-action"><a class="btn" href={`/projects/${project.slug}/`}>Read the full story<span class="visually-hidden"> of {project.name}</span></a></p>
+        </article>
+      ))}
+    </div>
+    <div class="also">
+      {also.map((p) => (
+        <article class="panel">
+          <h3>{p.name}</h3>
+          <p>{p.summary}</p>
+          <p><a href={`/projects/${p.slug}/`}>More about {p.name}</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <div class="section-head"><h2 id="exp-h">Experience and education</h2><a href="/resume/">Full resume</a></div>
+    <div class="panel">
+      {experience.map((j) => (
+        <div class="job">
+          <div class="job-head">
+            <h3>{j.role}, {j.company}</h3>
+            <p class="job-meta">{j.place} · {j.period}</p>
+          </div>
+          <ul class="points">{[...j.points, ...(j.morePoints ?? [])].map((p) => <li>{p}</li>)}</ul>
+        </div>
+      ))}
+      <div class="job-head">
+        <h3>{education.degree}, {education.school}</h3>
+        <p class="job-meta">{education.period}</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <div class="section-head"><h2 id="skills-h">Skills</h2></div>
+    <dl class="panel skills">
+      {skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>)}
+    </dl>
+  </section>
+
+  <section aria-labelledby="hello-h">
+    <div class="section-head"><h2 id="hello-h">Say hello</h2></div>
+    <div class="panel">
+      <p class="prose">Email is the best way to reach me. If you have a few minutes to spare, you can also walk around my studio.</p>
+      <p class="actions">
+        <a class="btn btn-solid" href={`mailto:${person.email}`}>{person.email}</a>
+        <a class="btn" href="/studio/">Walk around my studio</a>
+      </p>
+    </div>
+  </section>
+</Base>

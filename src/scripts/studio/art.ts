@@ -11,7 +11,7 @@ function lit(hex: string, night: boolean): string {
   let v = nightCache.get(hex);
   if (!v) {
     const n = parseInt(hex.slice(1), 16);
-    v = `rgb(${Math.round(((n >> 16) & 255) * 0.55)},${Math.round(((n >> 8) & 255) * 0.57)},${Math.round((n & 255) * 0.78 + 14)})`;
+    v = `rgb(${Math.round(((n >> 16) & 255) * 0.5)},${Math.round(((n >> 8) & 255) * 0.6 + 4)},${Math.round((n & 255) * 0.72 + 14)})`;
     nightCache.set(hex, v);
   }
   return v;
@@ -81,7 +81,7 @@ function sprite(night: boolean, x: number, y: number, w: number, h: number, base
   return { x, y, base, frames: fr };
 }
 
-const BOOKS = ['#f08a3c', '#3d5a96', '#f4ecd8', '#2f9e8f', '#d63a2f', '#2a2840', '#e0b04a', '#7a5aa6', '#4e9a5e'];
+const BOOKS = ['#f08a3c', '#3d5a96', '#f4ecd8', '#2f9e8f', '#d63a2f', '#1d3347', '#e0b04a', '#2f7fe0', '#4e9a5e'];
 
 function background(p: Pen): void {
   const night = p.night;
@@ -168,20 +168,20 @@ function background(p: Pen): void {
   p.r(140, 8, 46, 2, '#6b4628');
   p.r(142, 10, 42, 43, '#f1e8d2');
   p.r(145, 13, 36, 37, '#c9bda2');
-  const sky = night ? ['#10152a', '#161d38', '#1d2545'] : ['#7cc6ee', '#93d2f2', '#aedcf4'];
+  const sky = night ? ['#0a1a2b', '#0f2438', '#163049'] : ['#7cc6ee', '#93d2f2', '#aedcf4'];
   sky.forEach((c, i) => p.e(146, 14 + i * 12, 34, 12, c));
   if (night) {
     for (const [sx, sy] of [[150, 16], [158, 20], [174, 16], [168, 24], [152, 28], [177, 30], [162, 17]] as const) p.e(sx, sy, 1, 1, '#f3ede2');
     p.e(167, 17, 6, 6, '#f3ede2');
-    p.e(169, 16, 5, 5, '#10152a');
+    p.e(169, 16, 5, 5, '#0a1a2b');
   } else {
     p.e(168, 17, 6, 6, '#ffe27a');
     p.e(167, 18, 8, 4, '#ffe27a');
     p.e(155, 22, 10, 3, '#ffffff');
     p.e(158, 20, 6, 3, '#ffffff');
   }
-  const bld = night ? '#0c1022' : '#6f9db4';
-  const bld2 = night ? '#141a32' : '#5d8aa3';
+  const bld = night ? '#07121d' : '#6f9db4';
+  const bld2 = night ? '#0d1f30' : '#5d8aa3';
   p.e(146, 42, 6, 8, bld);
   p.e(152, 38, 7, 12, bld2);
   p.e(159, 43, 5, 7, bld);
@@ -204,8 +204,8 @@ function background(p: Pen): void {
   p.r(73, 5, 10, 14, '#6b4628');
   p.r(73, 7, 10, 10, '#f4ecd8');
   p.r(74, 6, 8, 12, '#f4ecd8');
-  p.r(77, 8, 1, 5, '#2a2840');
-  p.r(77, 12, 3, 1, '#2a2840');
+  p.r(77, 8, 1, 5, '#1d3347');
+  p.r(77, 12, 3, 1, '#1d3347');
   p.r(77, 12, 1, 1, '#d63a2f');
 
   // Poster of a sunset, above the desk.
@@ -214,11 +214,11 @@ function background(p: Pen): void {
   p.r(112, 5, 16, 11, '#f7b267');
   p.r(112, 5, 16, 4, '#f9d29b');
   p.r(118, 8, 5, 5, '#d63a2f');
-  p.r(112, 14, 6, 2, '#2f3d6b');
-  p.r(116, 12, 7, 4, '#2f3d6b');
+  p.r(112, 14, 6, 2, '#1f4a73');
+  p.r(116, 12, 7, 4, '#1f4a73');
   p.r(122, 13, 6, 3, '#3d5a96');
-  p.r(114, 17, 12, 1, '#2a2840');
-  p.r(114, 18, 7, 1, '#2a2840');
+  p.r(114, 17, 12, 1, '#1d3347');
+  p.r(114, 18, 7, 1, '#1d3347');
 
   // Hoop on the wall.
   p.r(198, 10, 28, 26, '#e8e2d4');
@@ -283,7 +283,7 @@ function background(p: Pen): void {
   p.r(294, 42, 10, 2, '#14213d');
   p.r(307, 38, 2, 9, '#e8642a');
   p.r(303, 38, 5, 2, '#e8642a');
-  p.r(295, 50, 8, 2, '#2a2840');
+  p.r(295, 50, 8, 2, '#1d3347');
   p.a(291, 50, 16, 2, '#000000', 0.15);
 }
 
@@ -337,12 +337,12 @@ function bookshelf(p: Pen): void {
 function desk(p: Pen): void {
   // Two monitors.
   const mon = (x: number, draw: () => void): void => {
-    p.r(x, 4, 30, 24, '#1e1c2c');
-    p.r(x + 1, 3, 28, 1, '#1e1c2c');
+    p.r(x, 4, 30, 24, '#12222f');
+    p.r(x + 1, 3, 28, 1, '#12222f');
     p.e(x + 2, 6, 26, 19, '#142238');
     draw();
-    p.r(x + 13, 28, 4, 3, '#2a2840');
-    p.r(x + 8, 30, 14, 1, '#2a2840');
+    p.r(x + 13, 28, 4, 3, '#1d3347');
+    p.r(x + 8, 30, 14, 1, '#1d3347');
   };
   mon(7, () => {
     p.e(9, 8, 12, 2, '#7cc7e8'); p.e(9, 11, 8, 1, '#4a7d96');
@@ -368,9 +368,9 @@ function desk(p: Pen): void {
   p.r(60, 43, 6, 2, '#e0b04a');
   p.r(60, 50, 6, 2, '#e0b04a');
   // Keyboard, mouse, mug.
-  p.r(20, 32, 24, 3, '#2a2840');
-  for (let x = 21; x < 43; x += 2) p.r(x, 33, 1, 1, '#6a6788');
-  p.r(48, 33, 3, 2, '#2a2840');
+  p.r(20, 32, 24, 3, '#1d3347');
+  for (let x = 21; x < 43; x += 2) p.r(x, 33, 1, 1, '#647d94');
+  p.r(48, 33, 3, 2, '#1d3347');
   p.r(64, 25, 6, 6, '#f4ecd8');
   p.r(70, 26, 2, 3, '#f4ecd8');
   p.r(65, 26, 4, 1, '#6b3b1f');
@@ -386,17 +386,17 @@ function desk(p: Pen): void {
 }
 
 function chair(p: Pen): void {
-  p.r(2, 0, 14, 12, '#2a2840');
+  p.r(2, 0, 14, 12, '#1d3347');
   p.r(3, 1, 12, 1, '#f08a3c');
-  p.r(2, 0, 1, 12, '#3a3757');
-  p.r(15, 1, 1, 11, '#1a1928');
+  p.r(2, 0, 1, 12, '#2d465d');
+  p.r(15, 1, 1, 11, '#0f2030');
   p.r(8, 12, 2, 4, '#4d4d5a');
-  p.r(1, 14, 16, 4, '#2a2840');
-  p.r(1, 14, 16, 1, '#3a3757');
+  p.r(1, 14, 16, 4, '#1d3347');
+  p.r(1, 14, 16, 1, '#2d465d');
   p.r(0, 19, 18, 2, '#4d4d5a');
-  p.r(1, 21, 2, 2, '#1a1928');
-  p.r(8, 21, 2, 2, '#1a1928');
-  p.r(15, 21, 2, 2, '#1a1928');
+  p.r(1, 21, 2, 2, '#0f2030');
+  p.r(8, 21, 2, 2, '#0f2030');
+  p.r(15, 21, 2, 2, '#0f2030');
   p.a(0, 23, 18, 1, '#000000', 0.2);
 }
 
@@ -440,16 +440,16 @@ function shelf(p: Pen): void {
   p.r(7, 5, 2, 3, '#f4ecd8'); p.r(9, 5, 2, 3, '#f4ecd8'); p.r(8, 6, 2, 2, '#e0b04a');
   p.r(16, 5, 8, 11, '#2f9e8f'); p.r(19, 5, 2, 11, '#f0c04a'); p.r(16, 9, 8, 2, '#f0c04a');
   p.r(18, 3, 2, 2, '#f0c04a'); p.r(20, 3, 2, 2, '#f0c04a');
-  p.r(26, 9, 5, 7, '#7a5aa6'); p.r(28, 9, 1, 7, '#f4ecd8'); p.r(27, 7, 3, 2, '#f4ecd8');
+  p.r(26, 9, 5, 7, '#2f7fe0'); p.r(28, 9, 1, 7, '#f4ecd8'); p.r(27, 7, 3, 2, '#f4ecd8');
   p.r(0, 16, 34, 2, '#a8723f');
   // Middle: a phone on a stand, a coin stack and a card.
-  p.r(5, 20, 10, 18, '#1e1c2c');
+  p.r(5, 20, 10, 18, '#12222f');
   p.r(6, 21, 8, 15, '#14213d');
   p.e(6, 22, 8, 13, '#1f3a66');
   p.e(8, 24, 4, 1, '#f3ede2');
   p.e(9, 26, 3, 3, '#f0c04a'); p.e(8, 27, 5, 1, '#f0c04a'); p.e(10, 25, 1, 5, '#f0c04a');
   p.e(7, 31, 6, 2, '#f08a3c');
-  p.r(8, 36, 4, 1, '#3a3757');
+  p.r(8, 36, 4, 1, '#2d465d');
   p.r(6, 38, 8, 1, '#4d4d5a');
   for (let i = 0; i < 4; i++) { p.r(19, 35 - i * 2, 7, 2, '#f0c04a'); p.r(19, 36 - i * 2, 7, 1, '#c9981f'); }
   p.r(28, 31, 4, 7, '#d63a2f'); p.r(28, 33, 4, 1, '#f4ecd8');
@@ -493,7 +493,7 @@ function cat(p: Pen, f: number): void {
   p.r(14, 4, 7, 7, '#c4895a');
   p.r(14, 1, 2, 4, '#c4895a'); p.r(19, 1, 2, 4, '#c4895a');
   p.r(15, 2, 1, 2, '#e8a0a0'); p.r(19, 2, 1, 2, '#e8a0a0');
-  p.r(15, 7, 2, 1, '#2a1f2d'); p.r(18, 7, 2, 1, '#2a1f2d');
+  p.r(15, 7, 2, 1, '#1d2430'); p.r(18, 7, 2, 1, '#1d2430');
   p.r(17, 9, 1, 1, '#e8a0a0');
   p.r(0, 8, 3, 3, '#8f5a33');
   p.r(2, 10, 14, 1, '#8f5a33');
@@ -539,7 +539,7 @@ const O = '#f08a3c';
 const D = '#b95a1e';
 const L = '#ffa35c';
 const S = '#f0c09a';
-const K = '#3a2230';
+const K = '#22303e';
 const PANTS = '#5b6ea8';
 const SHOE = '#f4ecd8';
 
@@ -614,14 +614,14 @@ export function buildPlate(text: string, night: boolean, on: boolean, done: bool
   const tw = pixelText(text).width;
   const w = tw + 6 + (done ? 6 : 0);
   const [cv, c] = canvas(w, 9);
-  const bg = on ? '#f08a3c' : night ? '#16141c' : '#fbf7ee';
-  const fg = on ? '#16141c' : night ? '#f3ede2' : '#221f33';
-  const edge = on ? '#16141c' : night ? '#d8d2c4' : '#221f33';
+  const bg = on ? (night ? '#6cb0ff' : '#0a5cff') : night ? '#0a1622' : '#ffffff';
+  const fg = on ? (night ? '#061b31' : '#ffffff') : night ? '#f2f7fc' : '#061b31';
+  const edge = on ? '#061b31' : night ? '#8ba3ba' : '#061b31';
   c.fillStyle = edge; c.fillRect(0, 0, w, 9);
   c.fillStyle = bg; c.fillRect(1, 1, w - 2, 7);
   textDots(c, text, 3, 2, fg);
   if (done) {
-    c.fillStyle = on ? '#16141c' : night ? '#74c69d' : '#1c6544';
+    c.fillStyle = on ? fg : night ? '#74c69d' : '#1c6544';
     for (const [x, y] of [[0, 2], [1, 3], [2, 2], [3, 1], [4, 0]] as const) c.fillRect(tw + 5 + x, 3 + y, 1, 1);
   }
   return cv;
