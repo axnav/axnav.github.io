@@ -87,6 +87,7 @@ const other = projects.filter((p) => !p.onResume);
           <li>
             <p class="jp-head">
               <strong>{p.name}</strong>: {p.kind}{p.period && <>, {p.period}</>}. {p.role}.
+              {p.play && <>{' '}Play it at <a class="inline" href={p.play.url}>{p.play.url.replace(/^https:\/\/|\/$/g, '')}</a>.</>}
               {p.link && <a href={p.link.url}>{p.link.label}</a>}
               <a class="no-print" href={`/projects/${p.slug}/`}>Details</a>
             </p>
